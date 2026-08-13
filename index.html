@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RAIM School Management System</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7fb;color:#222}
+button,input,select,textarea{font:inherit}
+input,select,textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #ccd3db;border-radius:7px}
+label{display:block;margin-top:12px;font-weight:bold;color:#123b66}
+button{cursor:pointer}
+.home,.login{min-height:100vh;background:linear-gradient(135deg,#123b66,#071d33);color:white}
+.home{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px}
+.logo{font-size:75px;font-weight:bold;letter-spacing:10px}
+.subtitle{margin:10px 0 40px;font-size:20px}
+.roles{display:flex;gap:25px;flex-wrap:wrap;justify-content:center}
+.role{width:220px;height:190px;background:#fff;color:#123b66;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px #0005;transition:.2s;cursor:pointer}
+.role:hover{transform:translateY(-7px)}
+.role-icon{font-size:55px;margin-bottom:12px}
+.login{display:none;justify-content:center;align-items:center;padding:20px}
+.login-box{width:500px;max-width:100%;background:#fff;color:#222;border-radius:18px;padding:30px;box-shadow:0 15px 40px #0005}
+.login-box h1{text-align:center;color:#123b66;margin-bottom:8px}
+.login-box p{text-align:center;color:#777;margin-bottom:20px}
+.login-btn,.primary{width:100%;padding:13px;margin-top:20px;border:none;border-radius:7px;background:#123b66;color:#fff;font-weight:bold}
+.back{display:block;margin:15px auto 0;border:none;background:none;color:#123b66;font-weight:bold}
+.dashboard{display:none;min-height:100vh}
+.topbar{height:70px;background:#123b66;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 25px}
+.logout{background:#ffd43b;border:none;color:#123b66;padding:10px 18px;border-radius:7px;font-weight:bold}
+.sidebar{position:fixed;left:0;top:70px;width:230px;height:calc(100vh - 70px);background:#0b2947;overflow:auto}
+.sidebar button{width:100%;padding:16px;border:none;background:none;color:#fff;text-align:left}
+.sidebar button:hover{background:#123b66}
+.content{margin-left:230px;padding:30px}
+.page{display:none}.page.active{display:block}
+.title{color:#123b66;font-size:30px;margin-bottom:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.card{background:#fff;border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 4px 15px #00000012}
+.card h3{color:#123b66;margin-bottom:10px}
+.card p{margin:8px 0}
+.small{color:#777;font-size:13px}
+table{width:100%;background:#fff;border-collapse:collapse}
+th,td{padding:12px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#123b66;color:#fff}
+.name-button{background:none;border:none;color:#123b66;font-weight:bold;text-decoration:underline}
+.name-button:hover{color:#d62828}
+.mail-card{border-left:5px solid #123b66}
+.account-top{display:flex;justify-content:flex-end;margin-bottom:20px}
+.delete-account{background:#d62828;color:#fff;border:none;padding:12px 20px;border-radius:7px;font-weight:bold}
+.delete-account:hover{background:#a91f1f}
+.account-top+.card p{margin:12px 0}
+.notice{padding:14px;background:#eef4fa;border-radius:8px;margin-bottom:15px}
+@media(max-width:700px){.logo{font-size:55px}.sidebar{width:175px}.content{margin-left:175px;padding:15px}.topbar h1{font-size:17px}.role{width:250px;height:140px}}
+</style>
+</head>
+<body>
+
+<div class="home" id="home">
+  <div class="logo">RAIM</div>
+  <div class="subtitle">School Management System</div>
+  <div class="roles">
+    <div class="role" onclick="showLogin('student')"><div class="role-icon">🎓</div><h2>Student</h2></div>
+    <div class="role" onclick="showLogin('teacher')"><div class="role-icon">👨‍🏫</div><h2>Teacher</h2></div>
+    <div class="role" onclick="showLogin('admin')"><div class="role-icon">🛡️</div><h2>Admin</h2></div>
+  </div>
+</div>
+
+<div class="login" id="studentLogin"><div class="login-box">
+<h1>Student Login</h1><p>Enter your student information</p>
+<form id="studentForm">
+<label>Student Name</label><input id="sName" required>
+<label>Father Name</label><input id="sFather" required>
+<label>Age</label><input id="sAge" type="number" required>
+<label>Grade</label><select id="sGrade" required><option value="">Select Grade</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option><option>Grade 11</option></select>
+<label>Email</label><input id="sEmail" type="email" required>
+<label>Password</label><input id="sPassword" type="password" required>
+<label>Phone Number</label><input id="sPhone" required>
+<button class="login-btn">Login</button>
+</form><button class="back" onclick="goHome()">← Back to RAIM</button>
+</div></div>
+
+<div class="login" id="teacherLogin"><div class="login-box">
+<h1>Teacher Login</h1><p>Enter your teacher information</p>
+<form id="teacherForm">
+<label>Teacher Name</label><input id="tName" required>
+<label>Subject</label><input id="tSubject" required>
+<label>Email</label><input id="tEmail" type="email" required>
+<label>Password</label><input id="tPassword" type="password" required>
+<label>Phone Number</label><input id="tPhone" required>
+<button class="login-btn">Login</button>
+</form><button class="back" onclick="goHome()">← Back to RAIM</button>
+</div></div>
+
+<div class="login" id="adminLogin"><div class="login-box">
+<h1>Admin Login</h1><p>Enter your admin information</p>
+<form id="adminForm">
+<label>Admin Name</label><input id="aName" required>
+<label>Email</label><input id="aEmail" type="email" required>
+<label>Password</label><input id="aPassword" type="password" required>
+<label>Phone Number</label><input id="aPhone" required>
+<button class="login-btn">Login</button>
+</form><button class="back" onclick="goHome()">← Back to RAIM</button>
+</div></div>
+
+<!-- STUDENT DASHBOARD -->
+<div class="dashboard" id="studentDashboard">
+<div class="topbar"><h1>RAIM — Student Dashboard</h1><button class="logout" onclick="logout()">Logout</button></div>
+<div class="sidebar">
+<button onclick="studentPage('sHome')">🏠 Home</button><button onclick="studentPage('sHomework')">📝 Homework</button><button onclick="studentPage('sClasswork')">📚 Classwork</button><button onclick="studentPage('sTeachers')">👨‍🏫 Teacher Name</button><button onclick="studentPage('sGrade')">🎓 Grade & Section</button><button onclick="studentPage('sFee')">💰 School Fee</button><button onclick="studentPage('sMails')">✉️ Mails</button>
+</div>
+<div class="content">
+<div class="page active" id="sHome"><h2 class="title">Welcome to RAIM</h2><div class="cards">
+<div class="card"><h3>Student Name</h3><p id="displaySName"></p></div><div class="card"><h3>Father Name</h3><p id="displaySFather"></p></div><div class="card"><h3>Age</h3><p id="displaySAge"></p></div><div class="card"><h3>Grade</h3><p id="displaySGrade"></p></div><div class="card"><h3>Email</h3><p id="displaySEmail"></p></div><div class="card"><h3>Phone</h3><p id="displaySPhone"></p></div>
+</div></div>
+<div class="page" id="sHomework"><h2 class="title">📝 Homework</h2><div id="studentHomework"></div></div>
+<div class="page" id="sClasswork"><h2 class="title">📚 Classwork</h2><div id="studentClasswork"></div></div>
+<div class="page" id="sTeachers"><h2 class="title">👨‍🏫 Teachers</h2><table><thead><tr><th>Name</th><th>Subject</th><th>Email</th><th>Phone</th></tr></thead><tbody id="studentTeachers"></tbody></table></div>
+<div class="page" id="sGrade"><h2 class="title">🎓 Grade & Section</h2><div class="card"><h3>Grade</h3><p id="gradeInfo"></p><h3>Section</h3><p>Not assigned yet</p></div></div>
+<div class="page" id="sFee"><h2 class="title">💰 School Fee</h2><div id="studentFee"></div></div>
+<div class="page" id="sMails"><h2 class="title">✉️ Mails</h2><div id="studentMails"></div></div>
+</div></div>
+
+<!-- TEACHER DASHBOARD -->
+<div class="dashboard" id="teacherDashboard">
+<div class="topbar"><h1>RAIM — Teacher Dashboard</h1><button class="logout" onclick="logout()">Logout</button></div>
+<div class="sidebar">
+<button onclick="teacherPage('tHome')">🏠 Home</button><button onclick="teacherPage('tHomework')">📝 Homework</button><button onclick="teacherPage('tClasswork')">📚 Classwork</button><button onclick="teacherPage('tStudents')">🎓 Students</button><button onclick="teacherPage('tMails')">📩 Admin Mails</button><button onclick="teacherPage('tProfile')">👤 Profile</button>
+</div>
+<div class="content">
+<div class="page active" id="tHome"><h2 class="title">Welcome</h2><div class="card"><h3 id="teacherWelcome"></h3><p id="teacherSubject"></p><p id="teacherEmail"></p><p id="teacherPhone"></p></div></div>
+<div class="page" id="tHomework"><h2 class="title">📝 Homework</h2><div class="card"><label>Grade</label><select id="homeworkGrade"></select><label>Homework</label><textarea id="homeworkText" rows="5" placeholder="Write homework here..."></textarea><button class="primary" onclick="giveHomework()">Give Homework</button></div></div>
+<div class="page" id="tClasswork"><h2 class="title">📚 Classwork</h2><div class="card"><label>Grade</label><select id="classworkGrade"></select><label>Classwork</label><textarea id="classworkText" rows="5" placeholder="Write classwork here..."></textarea><button class="primary" onclick="giveClasswork()">Give Classwork</button></div></div>
+<div class="page" id="tStudents"><h2 class="title">🎓 Students</h2><table><thead><tr><th>Name</th><th>Grade</th><th>Phone</th></tr></thead><tbody id="teacherStudents"></tbody></table></div>
+<div class="page" id="tMails"><h2 class="title">📩 Admin Mails</h2><div id="teacherMails"></div></div>
+<div class="page" id="tProfile"><h2 class="title">👤 Teacher Profile</h2><div class="card"><p id="teacherProfileName"></p><p id="teacherProfileSubject"></p><p id="teacherProfileEmail"></p><p id="teacherProfilePhone"></p></div></div>
+</div></div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="dashboard" id="adminDashboard">
+<div class="topbar"><h1>RAIM — Admin Dashboard</h1><button class="logout" onclick="logout()">Logout</button></div>
+<div class="sidebar">
+<button onclick="adminPage('aHome')">🏠 Home</button><button onclick="adminPage('aStudents')">🎓 Students</button><button onclick="adminPage('aTeachers')">👨‍🏫 Teachers</button><button onclick="adminPage('aFees')">💰 School Fee</button><button onclick="adminPage('aMails')">✉️ Mails</button>
+</div>
+<div class="content">
+<div class="page active" id="aHome"><h2 class="title">Admin Home</h2><div class="cards">
+<div class="card"><h3>🎓 Students</h3><p>Total Students: <strong id="studentCount">0</strong></p><table><thead><tr><th>Student Name</th><th>Phone</th></tr></thead><tbody id="homeStudents"></tbody></table></div>
+<div class="card"><h3>👨‍🏫 Teachers</h3><p>Total Teachers: <strong id="teacherCount">0</strong></p><table><thead><tr><th>Teacher Name</th><th>Phone</th></tr></thead><tbody id="homeTeachers"></tbody></table></div>
+</div></div>
+
+<div class="page" id="aAccountView">
+<div class="account-top"><button class="delete-account" onclick="deleteSelectedAccount()">DELETE ACCOUNT</button></div>
+<div class="card"><h2 id="accountViewTitle">Account</h2>
+<p><strong>Name:</strong> <span id="viewAccountName"></span></p>
+<p><strong>Phone:</strong> <span id="viewAccountPhone"></span></p>
+<p><strong>Email:</strong> <span id="viewAccountEmail"></span></p>
+<p><strong>Grade:</strong> <span id="viewAccountGrade"></span></p>
+<p><strong>Subject:</strong> <span id="viewAccountSubject"></span></p>
+<p><strong>Father Name:</strong> <span id="viewAccountFather"></span></p>
+<p><strong>Age:</strong> <span id="viewAccountAge"></span></p>
+</div></div>
+
+<div class="page" id="aStudents"><h2 class="title">🎓 Students</h2><div class="card"><h3>Add Student</h3><form id="addStudent">
+<label>Name</label><input id="newSName" required><label>Father Name</label><input id="newSFather" required><label>Age</label><input id="newSAge" type="number" required>
+<label>Grade</label><select id="newSGrade" required></select><label>Email</label><input id="newSEmail" type="email" required><label>Password</label><input id="newSPassword" type="password" required><label>Phone Number</label><input id="newSPhone" required><button class="primary">Add Student</button>
+</form></div></div>
+
+<div class="page" id="aTeachers"><h2 class="title">👨‍🏫 Teachers</h2><div class="card"><h3>Add Teacher</h3><form id="addTeacher">
+<label>Teacher Name</label><input id="newTName" required><label>Subject</label><input id="newTSubject" required><label>Email</label><input id="newTEmail" type="email" required><label>Password</label><input id="newTPassword" type="password" required><label>Phone Number</label><input id="newTPhone" required><button class="primary">Add Teacher</button>
+</form></div></div>
+
+<div class="page" id="aFees"><h2 class="title">💰 School Fee</h2><div class="card"><label>Fee Amount</label><input id="feeAmount"><label>Fee Message</label><textarea id="feeMessage" rows="4"></textarea><button class="primary" onclick="saveFee()">Save Fee</button><p id="feeStatus"></p></div></div>
+
+<div class="page" id="aMails"><h2 class="title">✉️ Mails</h2><div class="card"><label>Mail Message</label><textarea id="adminMail" rows="6" placeholder="Write a mail for students and teachers..."></textarea><button class="primary" onclick="saveMail()">Send Mail</button><p id="mailStatus"></p></div></div>
+</div></div>
+
+<script>
+const grades=Array.from({length:11},(_,i)=>`Grade ${i+1}`);
+function fillGrades(){
+  ["sGrade","newSGrade","homeworkGrade","classworkGrade"].forEach(id=>{
+    const el=document.getElementById(id);
+    if(!el)return;
+    if(id==="sGrade"||id==="newSGrade") el.innerHTML='<option value="">Select Grade</option>';
+    grades.forEach(g=>el.insertAdjacentHTML("beforeend",`<option>${g}</option>`));
+  });
+}
+fillGrades();
+
+let students=JSON.parse(localStorage.getItem("raim_students")||"[]");
+let teachers=JSON.parse(localStorage.getItem("raim_teachers")||"[]");
+let currentStudent=null,currentTeacher=null;
+let selectedAccountType=null,selectedAccountIndex=null;
+
+function hideEverything(){
+  document.getElementById("home").style.display="none";
+  document.querySelectorAll(".login,.dashboard").forEach(x=>x.style.display="none");
+}
+function goHome(){hideEverything();document.getElementById("home").style.display="flex"}
+function showLogin(type){hideEverything();document.getElementById(type+"Login").style.display="flex"}
+
+document.getElementById("studentForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=sEmail.value.trim().toLowerCase();
+ const password=sPassword.value;
+ const existing=students.find(x=>(x.email||"").toLowerCase()===email);
+ const deleted=JSON.parse(localStorage.getItem("raim_deleted_students")||"[]");
+ if(deleted.includes(email)) return alert("This student account was deleted from RAIM and cannot log in.");
+ if(existing){
+   if(existing.password!==password) return alert("Incorrect student password.");
+   currentStudent=existing;
+ }else{
+   currentStudent={name:sName.value,father:sFather.value,age:sAge.value,grade:sGrade.value,email:sEmail.value,password:sPassword.value,phone:sPhone.value};
+   students.push(currentStudent);saveData();
+ }
+ openStudentDashboard();
+});
+function openStudentDashboard(){
+ hideEverything();document.getElementById("studentDashboard").style.display="block";
+ displaySName.textContent=currentStudent.name;displaySFather.textContent=currentStudent.father;displaySAge.textContent=currentStudent.age;displaySGrade.textContent=currentStudent.grade;displaySEmail.textContent=currentStudent.email;displaySPhone.textContent=currentStudent.phone;gradeInfo.textContent=currentStudent.grade;
+ loadStudentTeachers();loadStudentMails();loadStudentFee();loadHomework();loadClasswork();
+}
+function studentPage(id){document.querySelectorAll("#studentDashboard .page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active")}
+
+document.getElementById("teacherForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const email=tEmail.value.trim().toLowerCase();
+ const password=tPassword.value;
+ const existing=teachers.find(x=>(x.email||"").toLowerCase()===email);
+ const deleted=JSON.parse(localStorage.getItem("raim_deleted_teachers")||"[]");
+ if(deleted.includes(email)) return alert("This teacher account was deleted from RAIM and cannot log in.");
+ if(existing){
+   if(existing.password!==password) return alert("Incorrect teacher password.");
+   currentTeacher=existing;
+ }else{
+   currentTeacher={name:tName.value,subject:tSubject.value,email:tEmail.value,password:tPassword.value,phone:tPhone.value};
+   teachers.push(currentTeacher);saveData();
+ }
+ openTeacherDashboard();
+});
+function openTeacherDashboard(){
+ hideEverything();document.getElementById("teacherDashboard").style.display="block";
+ teacherWelcome.textContent="Welcome, "+currentTeacher.name;teacherSubject.textContent="Subject: "+currentTeacher.subject;teacherEmail.textContent="Email: "+currentTeacher.email;teacherPhone.textContent="Phone: "+currentTeacher.phone;
+ teacherProfileName.textContent="Name: "+currentTeacher.name;teacherProfileSubject.textContent="Subject: "+currentTeacher.subject;teacherProfileEmail.textContent="Email: "+currentTeacher.email;teacherProfilePhone.textContent="Phone: "+currentTeacher.phone;
+ loadTeacherStudents();loadTeacherMails();
+}
+function teacherPage(id){document.querySelectorAll("#teacherDashboard .page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active")}
+
+document.getElementById("adminForm").addEventListener("submit",e=>{e.preventDefault();openAdminDashboard()});
+function openAdminDashboard(){hideEverything();document.getElementById("adminDashboard").style.display="block";updateAdminHome()}
+function adminPage(id){document.querySelectorAll("#adminDashboard .page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");updateAdminHome()}
+
+document.getElementById("addStudent").addEventListener("submit",e=>{
+ e.preventDefault();
+ students.push({name:newSName.value,father:newSFather.value,age:newSAge.value,grade:newSGrade.value,email:newSEmail.value,password:newSPassword.value,phone:newSPhone.value});
+ saveData();e.target.reset();alert("Student added successfully.");updateAdminHome();
+});
+document.getElementById("addTeacher").addEventListener("submit",e=>{
+ e.preventDefault();
+ teachers.push({name:newTName.value,subject:newTSubject.value,email:newTEmail.value,password:newTPassword.value,phone:newTPhone.value});
+ saveData();e.target.reset();alert("Teacher added successfully.");updateAdminHome();
+});
+function saveData(){localStorage.setItem("raim_students",JSON.stringify(students));localStorage.setItem("raim_teachers",JSON.stringify(teachers))}
+
+function updateAdminHome(){
+ studentCount.textContent=students.length;teacherCount.textContent=teachers.length;
+ homeStudents.innerHTML=students.length?students.map((s,i)=>`<tr><td><button class="name-button" onclick="viewStudentAccount(${i})">${escapeHTML(s.name)}</button></td><td>${escapeHTML(s.phone)}</td></tr>`).join(""):`<tr><td colspan="2">No students yet.</td></tr>`;
+ homeTeachers.innerHTML=teachers.length?teachers.map((t,i)=>`<tr><td><button class="name-button" onclick="viewTeacherAccount(${i})">${escapeHTML(t.name)}</button></td><td>${escapeHTML(t.phone)}</td></tr>`).join(""):`<tr><td colspan="2">No teachers yet.</td></tr>`;
+}
+function viewStudentAccount(index){
+ const s=students[index];selectedAccountType="student";selectedAccountIndex=index;
+ accountViewTitle.textContent="Student Dashboard";viewAccountName.textContent=s.name;viewAccountPhone.textContent=s.phone;viewAccountEmail.textContent=s.email;viewAccountGrade.textContent=s.grade;viewAccountSubject.textContent="N/A";viewAccountFather.textContent=s.father;viewAccountAge.textContent=s.age;adminPage("aAccountView");
+}
+function viewTeacherAccount(index){
+ const t=teachers[index];selectedAccountType="teacher";selectedAccountIndex=index;
+ accountViewTitle.textContent="Teacher Dashboard";viewAccountName.textContent=t.name;viewAccountPhone.textContent=t.phone;viewAccountEmail.textContent=t.email;viewAccountGrade.textContent="N/A";viewAccountSubject.textContent=t.subject;viewAccountFather.textContent="N/A";viewAccountAge.textContent="N/A";adminPage("aAccountView");
+}
+function deleteSelectedAccount(){
+ if(selectedAccountType===null)return;
+ const arr=selectedAccountType==="student"?students:teachers;
+ const account=arr[selectedAccountIndex];if(!account)return;
+ if(!confirm(`Are you sure you want to delete ${account.name} from RAIM?`))return;
+ const deletedKey=selectedAccountType==="student"?"raim_deleted_students":"raim_deleted_teachers";
+const deleted=JSON.parse(localStorage.getItem(deletedKey)||"[]");
+const accountEmail=(account.email||"").trim().toLowerCase();
+if(accountEmail && !deleted.includes(accountEmail)) deleted.push(accountEmail);
+localStorage.setItem(deletedKey,JSON.stringify(deleted));
+arr.splice(selectedAccountIndex,1);saveData();
+alert(account.name+" has been deleted from RAIM and can no longer log in.");
+selectedAccountType=null;selectedAccountIndex=null;adminPage("aHome");
+}
+
+function loadStudentTeachers(){
+ studentTeachers.innerHTML=teachers.length?teachers.map(t=>`<tr><td>${escapeHTML(t.name)}</td><td>${escapeHTML(t.subject)}</td><td>${escapeHTML(t.email)}</td><td>${escapeHTML(t.phone)}</td></tr>`).join(""):`<tr><td colspan="4">No teachers added yet.</td></tr>`;
+}
+function loadTeacherStudents(){
+ teacherStudents.innerHTML=students.length?students.map(s=>`<tr><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.grade)}</td><td>${escapeHTML(s.phone)}</td></tr>`).join(""):`<tr><td colspan="3">No students yet.</td></tr>`;
+}
+function saveMail(){
+ const message=adminMail.value.trim();if(!message)return alert("Please write a mail first.");
+ let mails=JSON.parse(localStorage.getItem("raim_mails")||"[]");mails.push({message,date:new Date().toLocaleString()});localStorage.setItem("raim_mails",JSON.stringify(mails));adminMail.value="";mailStatus.textContent="Mail sent successfully.";
+}
+function renderMails(containerId){
+ const mails=JSON.parse(localStorage.getItem("raim_mails")||"[]");const c=document.getElementById(containerId);
+ if(!mails.length){c.innerHTML='<div class="card"><h3>No mails yet</h3><p>No mails have been sent.</p></div>';return}
+ c.innerHTML=mails.slice().reverse().map(m=>`<div class="card mail-card"><h3>✉️ Message From Admin</h3><p>${escapeHTML(m.message)}</p><p class="small">Sent: ${escapeHTML(m.date)}</p></div>`).join("");
+}
+function loadTeacherMails(){renderMails("teacherMails")}function loadStudentMails(){renderMails("studentMails")}
+function saveFee(){localStorage.setItem("raim_fee",JSON.stringify({amount:feeAmount.value,message:feeMessage.value}));feeStatus.textContent="Fee saved successfully."}
+function loadStudentFee(){
+ const f=JSON.parse(localStorage.getItem("raim_fee")||"null");
+ studentFee.innerHTML=f?`<div class="card"><h3>💰 School Fee</h3><p><strong>Amount:</strong> ${escapeHTML(f.amount)}</p><p>${escapeHTML(f.message)}</p></div>`:'<div class="card"><h3>No Fee Information</h3><p>Admin has not added fee information yet.</p></div>';
+}
+function giveHomework(){
+ const text=homeworkText.value.trim();if(!text)return alert("Please write homework.");
+ let a=JSON.parse(localStorage.getItem("raim_homework")||"[]");a.push({grade:homeworkGrade.value,text,teacher:currentTeacher.name,subject:currentTeacher.subject,date:new Date().toLocaleString()});localStorage.setItem("raim_homework",JSON.stringify(a));homeworkText.value="";alert("Homework added successfully.");
+}
+function giveClasswork(){
+ const text=classworkText.value.trim();if(!text)return alert("Please write classwork.");
+ let a=JSON.parse(localStorage.getItem("raim_classwork")||"[]");a.push({grade:classworkGrade.value,text,teacher:currentTeacher.name,subject:currentTeacher.subject,date:new Date().toLocaleString()});localStorage.setItem("raim_classwork",JSON.stringify(a));classworkText.value="";alert("Classwork added successfully.");
+}
+function renderWork(key,containerId,title){
+ const a=JSON.parse(localStorage.getItem(key)||"[]");const c=document.getElementById(containerId);
+ if(!a.length){c.innerHTML=`<div class="card"><h3>No ${title}</h3><p>No ${title.toLowerCase()} has been added yet.</p></div>`;return}
+ c.innerHTML=a.slice().reverse().map(x=>`<div class="card"><h3>📚 ${escapeHTML(x.grade)}</h3><p>${escapeHTML(x.text)}</p><p class="small">👨‍🏫 ${escapeHTML(x.teacher)} · 📖 ${escapeHTML(x.subject)} · 📅 ${escapeHTML(x.date)}</p></div>`).join("");
+}
+function loadHomework(){renderWork("raim_homework","studentHomework","Homework")}
+function loadClasswork(){renderWork("raim_classwork","studentClasswork","Classwork")}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
+function logout(){currentStudent=null;currentTeacher=null;goHome()}
+</script>
+</body>
+</html>
